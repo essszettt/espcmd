@@ -18,6 +18,8 @@ RM := rm -f
 MV := mv -f
 endif
 
+HDF := hdfmonkey
+
 ### Build Type #########################
 BUILD ?= release
 
@@ -90,6 +92,10 @@ libdrv:
 
 libzxn:
 	$(MAKE) -C $(LIB_DIR)/libzxn/build BUILD=$(BUILD)
+
+### Push to emulator image #############
+push:
+	$(HDF) put "$(ZXN_IMAGE_PATH)/$(ZXN_IMAGE_NAME)" $(APPNAME) "/dot"
 
 ### Cleanup Build Files ################
 clean:

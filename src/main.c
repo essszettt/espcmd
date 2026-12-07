@@ -48,6 +48,7 @@
 #include <arch/zxn/esxdos.h>
 
 #include "libzxn.h"
+#include "libdrv.h"
 #include "libuart.h"
 #include "libesp.h"
 #include "espcmd.h"
@@ -56,6 +57,10 @@
 /*============================================================================*/
 /*                               Defines                                      */
 /*============================================================================*/
+#if defined(__SDCC)
+/* warning 323: Function main should be void main(void) or int main(void) */
+#pragma disable_warning 323
+#endif
 
 /*============================================================================*/
 /*                               Namespaces                                   */
@@ -378,9 +383,13 @@ int showInfo(void)
 
   if (ESX_DOSVERSION_NEXTOS_48K != (uiVersion = esx_m_dosversion()))
   {
+    version_t tVersion;
+    tVersion.uiMajor = zxn_bcd2bin(ESX_DOSVERSION_NEXTOS_MAJOR(uiVersion));
+    tVersion.uiMinor = zxn_bcd2bin(ESX_DOSVERSION_NEXTOS_MINOR(uiVersion));
+    tVersion.uiPatch = 0;
+
     snprintf(acBuffer, sizeof(acBuffer), "NextOS %u.%02u",
-             ESX_DOSVERSION_NEXTOS_MAJOR(uiVersion),
-             ESX_DOSVERSION_NEXTOS_MINOR(uiVersion));
+             tVersion.uiMajor, tVersion.uiMinor);
   }
   else
   {
@@ -388,7 +397,9 @@ int showInfo(void)
   }
 
   //                  0.........1.........2.........3.
-  app_printf(stdout, " Version %s (%s)\n", VER_FILEVERSION_STR, acBuffer);
+  app_printf(stdout, " version %s (%s)\n", VER_FILEVERSION_STR, acBuffer);
+  app_printf(stdout, " version " ZXN_VERSION_STR " (libzxn)\n");
+  app_printf(stdout, " version " DRV_VERSION_STR " (libdrv)\n");
   app_printf(stdout, " Stefan Zell (info@diezells.de)\n");
 
   return EOK;

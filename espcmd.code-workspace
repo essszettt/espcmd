@@ -27,6 +27,7 @@
 			"intrinsic.h": "c",
 			"ping.h": "c",
 			"libzxn.h": "c"
-		}
+		},
+		"C_Cpp.codeAnalysis.clangTidy.path": "C:\\BIN\\c64\\llvm-mos\\bin\\clang-tidy.exe"
 	}
 }
