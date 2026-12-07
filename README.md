@@ -34,3 +34,5 @@ Return Values:
 - 0.1.0  First official release
 - 0.1.1  Fixed bug in timeout detection
 - 0.2.0  Added options to set baudrate and timeout
+- 0.2.1  Usage of global libraries (libzxn, libdrv)
+- 0.2.2  Support for latest NEXTZXOS and z88dk
